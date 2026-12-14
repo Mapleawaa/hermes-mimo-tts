@@ -78,7 +78,7 @@ mimo-tts/
 └── scripts/smoke_test.py
 ```
 
-The other plugin in this repository is [`token-billing/`](../token-billing/README.en.md) (usage and cost tracking); the two are independent and can be enabled together.
+The companion plugin is [`token-billing/`](https://github.com/Mapleawaa/hermes-token-billing/blob/main/README.en.md) (usage and cost tracking); the two are independent and can be enabled together.
 
 ## Development & tests
 
@@ -95,3 +95,14 @@ Tests load the plugin via `importlib` under the valid package name `mimo_tts_pkg
 ## License
 
 Released under the MIT license. Use, modify and redistribute freely; keep the copyright and license notice.
+
+## Standalone installation
+
+Back up any existing installation before cloning. Keep configuration and runtime data outside the checkout.
+
+~~~sh
+git clone https://github.com/Mapleawaa/hermes-mimo-tts.git ~/.hermes/plugins/mimo-tts
+hermes plugins enable mimo-tts
+~~~
+
+Restart Hermes after enabling the plugin.
