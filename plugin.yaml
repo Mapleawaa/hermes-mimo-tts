@@ -1,0 +1,101 @@
+name: mimo-tts
+version: 1.0.0
+description: Xiaomi MiMo-V2.5-TTS bridge — free voice synthesis with emotion/style control, preset, designed and cloned voices for Hermes Agent
+author: Maple
+license: MIT
+homepage: https://github.com/Mapleawaa/My-Hermes-Agent-Plugins
+tags: [tts, speech, voice, xiaomi, mimo, audio]
+provides_tools:
+  - mimo_speech
+provides_middleware:
+  - tool_request
+optional_env:
+  - name: MIMO_API_KEY
+    description: "Xiaomi MiMo API key (https://platform.xiaomimimo.com)"
+    password: true
+  - name: XIAOMI_API_KEY
+    description: "Fallback name for the same key (used by Hermes' own Xiaomi provider)"
+    password: true
+config_schema:
+  enabled:
+    type: bool
+    default: true
+    label: 启用插件
+    description: 关闭后 provider、工具与命令都不可用。
+  api_key:
+    type: secret
+    env: MIMO_API_KEY
+    label: MiMo API Key
+    description: 留空时依次读取 MIMO_API_KEY / XIAOMI_API_KEY。
+  base_url:
+    type: str
+    default: "https://api.xiaomimimo.com/v1"
+    label: API Base URL
+  model:
+    type: str
+    choices: [mimo-v2.5-tts, mimo-v2.5-tts-voicedesign, mimo-v2.5-tts-voiceclone]
+    default: mimo-v2.5-tts
+    label: 模型
+    description: 预置音色 / 文本设计音色 / 音频样本复刻。
+  voice:
+    type: str
+    default: mimo_default
+    label: 默认音色
+    description: 预置音色 id 或（voiceclone 时）本地 mp3/wav 样本路径。
+  format:
+    type: str
+    choices: [mp3, wav, pcm16]
+    default: mp3
+    label: 输出格式
+  max_text_length:
+    type: int
+    default: 800
+    label: 单次最大字符
+    description: Hermes 会据此把长文本切块。
+  timeout:
+    type: int
+    default: 120
+    label: 请求超时（秒）
+  retries:
+    type: int
+    default: 1
+    label: 重试次数
+    description: 仅对网络错误、429 与 5xx 生效。
+  emotion:
+    type: str
+    default: ""
+    label: 默认情感描述
+    description: 自然语言风格指令，例如「温柔但疲惫，语速偏慢」。
+  style_tags:
+    type: list
+    default: []
+    label: 默认风格标签
+    description: 例如 ["温柔"]，会被拼成正文开头的（温柔）。
+  voice_design:
+    type: str
+    default: ""
+    label: 音色描述（voicedesign 模型）
+  voice_sample:
+    type: str
+    default: ""
+    label: 音色样本路径（voiceclone 模型）
+  optimize_text_preview:
+    type: bool
+    default: false
+    label: 智能润色文本
+    description: 仅 voicedesign 模型支持。
+  voice_compatible:
+    type: bool
+    default: true
+    label: 语音气泡投递
+    description: 让 Hermes 把输出转成 Ogg/Opus，Telegram 等平台显示为语音气泡。
+  streams_pcm:
+    type: bool
+    default: true
+    label: 流式 PCM
+    description: 语音模式按句流式播放（24kHz int16 mono）。
+  log_requests:
+    type: bool
+    default: false
+    label: 记录请求体
+    description: DEBUG 日志打印请求摘要（正文截断）。
